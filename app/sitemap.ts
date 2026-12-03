@@ -1,0 +1,1 @@
+import {profiles,site} from '../lib/db';export const dynamic='force-dynamic';export default async function sitemap(){return [{url:site()},...(await profiles()).map(p=>({url:site()+'/students/'+p.slug}))]}
