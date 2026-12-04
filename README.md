@@ -22,4 +22,19 @@ Next.js App Router, Supabase Auth and RLS, PostgreSQL JSONB, PDF.js text extract
 - Use separate accounts to verify ownership and featured-column restrictions.
 
 ## Limitations
-Generated source has not been dependency-installed, compiled or tested against live services in the authoring environment. Scanned PDFs need OCR (not included). Projects accept links/descriptions, not separate binary attachments. No semantic search, seed accounts, custom OG images or per-field privacy. AI input is sent to the configured provider; use synthetic data only for this demo. Production use with minors needs guardian consent where applicable, moderation, data retention policies, stronger server-side validation and rate limits. Public data can be copied or cached externally. Gemini model availability and quota must be verified with your account.
+Final patch requires local type checking, production build and live regression testing. Scanned PDFs need OCR (not included). Projects accept links/descriptions, not separate binary attachments. No embedding-based semantic search or seed accounts. School name can be omitted from stored data; this is not a separate private-field storage system. AI input is sent to the configured provider; use synthetic data only for this demo. Production use with minors needs guardian consent where applicable, moderation, data retention policies, stronger server-side validation and rate limits. Public data can be copied or cached externally. Gemini model availability and quota must be verified with your account.
+
+### Sample data and password recovery
+The ten sample profiles are fictional school students in grades 6–12. Featured sample status is illustrative, not actual Buildemics verification. Sample profiles are excluded from the sitemap, llms.txt and public API, and use noindex metadata. Real profiles require consent and publication.
+For password recovery, allow the deployed origin's `/auth/callback` and the local `http://localhost:3000/auth/callback` in Supabase Authentication URL Configuration. Test recovery with a real email address. No schema migration is needed for this update.
+
+## Final patch
+- Original supplied SVG symbol, local favicon and Inter wordmark.
+- Readable name + UUID profile paths; old UUID URLs redirect to the current canonical path. No database migration required. Name changes can change the canonical path; old links still resolve by UUID.
+- Research and project filtering, empty-section cleanup, public preview, school omission and per-profile Open Graph images.
+- Basic email/phone/labeled private-detail redaction before AI processing; not comprehensive PII detection. Do not upload real minors' data in the demo.
+- No new dependencies. Run `npm ci` if dependencies are missing, then `npx tsc --noEmit`, `npm audit`, `npm run build`, `npm run start`.
+- Verify password recovery in the same browser used to request the email. Supabase email/security settings may require additional configuration.
+- Verify old and new profile URLs, OG image endpoint, sitemap, llms.txt, public API, and consent withdrawal. Use two accounts to test RLS and admin-only featured status. Verify mobile widths 320, 375 and 768 px.
+- For existing databases, do not rerun schema.sql blindly. Verify the existing policies and column grants match it. No schema changes are introduced here.
+- Remaining production work: embedding search, durable rate limits, moderation, granular private-field storage and automated integration tests.

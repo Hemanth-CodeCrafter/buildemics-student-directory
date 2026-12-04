@@ -1,3 +1,4 @@
+import {demos} from './demo';
 import { schema } from './profile';
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { createClient } from '@supabase/supabase-js';
@@ -51,12 +52,13 @@ export async function profiles() {
 
   if (error) throw Error(error.message);
 
-  return (data ?? []).flatMap((r) => {
+  const real = (data ?? []).flatMap((r) => {
     const parsed = schema.safeParse(r.data);
     return parsed.success
-      ? [{ ...r, data: parsed.data }]
+      ? [{ ...r, demo:false, data: parsed.data }]
       : [];
   });
+  return [...real,...demos].sort((a,b)=>Number(b.featured)-Number(a.featured)||Number(a.demo)-Number(b.demo));
 }
 
 export const site = () =>
