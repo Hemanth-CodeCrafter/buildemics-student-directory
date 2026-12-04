@@ -1,40 +1,246 @@
-# Buildemics Student Directory
+# Buildemics — AI-Powered Student Public Directory
 
-## Setup (Node 22)
-1. Create a Supabase project. Run `schema.sql` once in its SQL editor.
-2. Copy `.env.example` to `.env.local`. Fill in project URL, anon/publishable key, Gemini key and model.
-3. Run `npm install`, `npm run dev`. Open http://localhost:3000.
-4. Create a test account. Confirm email if required, then sign in. Use only fictional data.
-5. Enable consent, upload a text-based PDF or enter project descriptions, generate, review, publish.
-6. To feature a verified account, use SQL editor: `update public.profiles set featured=true where id='USER_UUID';`.
-7. Run `npm run build` before deployment. Push to GitHub and import in Vercel; set all environment variables, including production site URL. Configure Supabase Auth site URL and allowed redirects.
+A full-stack student discovery platform built for the Buildemics Tech Intern Assignment. The application enables students to transform their resumes and research projects into structured, editable and publicly discoverable profiles using generative AI.
 
-## Architecture
-Next.js App Router, Supabase Auth and RLS, PostgreSQL JSONB, PDF.js text extraction, Gemini REST API and Zod. Public pages use an anonymous database client and explicit consent/published filters. Original files are not retained. Project URLs are treated as text, not fetched. The database protects the featured flag with column grants. Public pages use dynamic server rendering, Person JSON-LD, canonical metadata, sitemap, robots and llms.txt. Indexing by third parties is not guaranteed.
+## Live Demo
 
-## Test checklist
-- Sign up, login, logout; protected dashboard.
-- Generate from a text-based PDF and project text; edit and publish.
-- Search by name, skill, subject, grade and project.
-- Set a featured flag as admin; confirm it sorts first.
-- Withdraw consent; verify direct URL returns 404 and sitemap/llms.txt no longer include it.
-- Check mobile layout and production build; test invalid files and AI errors.
-- Use separate accounts to verify ownership and featured-column restrictions.
+- **Live Application:** https://buildemics-student-directory-1q3z.vercel.app/
+- **Video Walkthrough:** https://drive.google.com/file/d/1n2wBR8YDXCkXxtl14pTkNDlZvfladLos/view?usp=sharing
+- **Application Access:** Open registration
 
-## Limitations
-Final patch requires local type checking, production build and live regression testing. Scanned PDFs need OCR (not included). Projects accept links/descriptions, not separate binary attachments. No embedding-based semantic search or seed accounts. School name can be omitted from stored data; this is not a separate private-field storage system. AI input is sent to the configured provider; use synthetic data only for this demo. Production use with minors needs guardian consent where applicable, moderation, data retention policies, stronger server-side validation and rate limits. Public data can be copied or cached externally. Gemini model availability and quota must be verified with your account.
+## Features
 
-### Sample data and password recovery
-The ten sample profiles are fictional school students in grades 6–12. Featured sample status is illustrative, not actual Buildemics verification. Sample profiles are excluded from the sitemap, llms.txt and public API, and use noindex metadata. Real profiles require consent and publication.
-For password recovery, allow the deployed origin's `/auth/callback` and the local `http://localhost:3000/auth/callback` in Supabase Authentication URL Configuration. Test recovery with a real email address. No schema migration is needed for this update.
+### Student Experience
 
-## Final patch
-- Original supplied SVG symbol, local favicon and Inter wordmark.
-- Readable name + UUID profile paths; old UUID URLs redirect to the current canonical path. No database migration required. Name changes can change the canonical path; old links still resolve by UUID.
-- Research and project filtering, empty-section cleanup, public preview, school omission and per-profile Open Graph images.
-- Basic email/phone/labeled private-detail redaction before AI processing; not comprehensive PII detection. Do not upload real minors' data in the demo.
-- No new dependencies. Run `npm ci` if dependencies are missing, then `npx tsc --noEmit`, `npm audit`, `npm run build`, `npm run start`.
-- Verify password recovery in the same browser used to request the email. Supabase email/security settings may require additional configuration.
-- Verify old and new profile URLs, OG image endpoint, sitemap, llms.txt, public API, and consent withdrawal. Use two accounts to test RLS and admin-only featured status. Verify mobile widths 320, 375 and 768 px.
-- For existing databases, do not rerun schema.sql blindly. Verify the existing policies and column grants match it. No schema changes are introduced here.
-- Remaining production work: embedding search, durable rate limits, moderation, granular private-field storage and automated integration tests.
+- Email-based authentication and registration.
+- Password recovery and protected student dashboard.
+- PDF resume upload and project information input.
+- Gemini-powered structured profile generation.
+- Editable student information, skills, research and projects.
+- Profile preview before publishing.
+- Explicit public consent with the ability to withdraw consent.
+- Optional school-name omission for privacy.
+
+### Public Directory
+
+- Interactive student profile cards.
+- Search by student name, skills, subjects and projects.
+- Grade-based filtering.
+- Featured Buildemics Researcher badges.
+- Priority placement for featured researchers.
+- Individual public profiles with readable URLs.
+- Profile sharing and Open Graph preview images.
+- Ten fictional sample profiles representing students in grades 6–12.
+- Responsive interface using Buildemics brand colours and Inter typography.
+
+### SEO and LLM Discoverability
+
+- Server-rendered public directory and profile pages.
+- Schema.org Person JSON-LD structured data.
+- Canonical profile URLs.
+- Dynamic sitemap.xml.
+- Robots.txt and llms.txt.
+- Public JSON API.
+- Open Graph metadata and profile preview images.
+
+These features provide a foundation for search engine and AI-assisted discovery. Actual indexing by external platforms is not guaranteed.
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React, Next.js App Router |
+| Language | TypeScript |
+| Styling | Tailwind CSS, CSS |
+| Backend | Next.js Route Handlers, Node.js |
+| Database | Supabase PostgreSQL |
+| Authentication | Supabase Auth |
+| Database Security | Row-Level Security and column grants |
+| Generative AI | Google Gemini API |
+| PDF Extraction | PDF.js |
+| Data Validation | Zod |
+| Deployment | Vercel |
+| Version Control | Git and GitHub |
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Student Browser] --> B[Next.js Application]
+    B --> C[Supabase Authentication]
+    B --> D[Profile Generation API]
+    D --> E[PDF.js Text Extraction]
+    E --> F[Basic Sensitive Data Redaction]
+    F --> G[Gemini API]
+    G --> H[Zod Validation]
+    H --> I[Editable Profile]
+    I --> J[Consent and Publication]
+    J --> K[Supabase PostgreSQL]
+    K --> L[Server-Rendered Public Directory]
+    L --> M[Public Student Profiles]
+    L --> N[SEO and LLM Discovery]
+```
+
+The application uses Next.js as a unified frontend and backend framework. Supabase provides authentication, persistent storage and database-level access control.
+
+Resume text and project descriptions are processed through the generation API. Gemini converts unstructured information into structured profile data, which is validated using Zod before being presented to the student for review.
+
+Profiles become publicly accessible only after the student explicitly consents and publishes them.
+
+## Local Installation
+
+### Prerequisites
+
+- Node.js 22
+- npm
+- Supabase account
+- Google Gemini API key
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Hemanth-CodeCrafter/buildemics-student-directory.git
+cd buildemics-student-directory
+```
+
+### 2. Install dependencies
+
+```bash
+npm ci
+```
+
+### 3. Configure Supabase
+
+Create a Supabase project and execute `schema.sql` in the SQL Editor for a fresh database.
+
+Enable email authentication and configure the appropriate authentication URLs.
+
+For an existing database, review its policies and column grants before applying schema changes.
+
+### 4. Configure environment variables
+
+Create `.env.local` using `.env.example` as a reference.
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_publishable_key
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-2.5-flash
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
+
+Never commit `.env.local` or private API credentials.
+
+### 5. Run the development server
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000.
+
+### 6. Production build
+
+```bash
+npx tsc --noEmit
+npm audit
+npm run build
+npm run start
+```
+
+## Deployment
+
+The application is deployed on Vercel.
+
+To deploy another instance:
+
+1. Import the GitHub repository into Vercel.
+2. Configure the required environment variables.
+3. Set `NEXT_PUBLIC_SITE_URL` to the production domain.
+4. Configure Supabase Authentication Site URL and allowed redirect URLs.
+5. Deploy the application.
+
+The Next.js output file tracing configuration explicitly includes PDF.js worker assets required for server-side PDF extraction on Vercel.
+
+For password recovery, allow the local and production `/auth/callback` URLs in Supabase Authentication URL Configuration.
+
+## Featured Researcher Management
+
+The Buildemics Researcher designation is controlled through an administrator-managed database flag.
+
+An administrator can feature an eligible student using the Supabase SQL Editor:
+
+```sql
+UPDATE public.profiles
+SET featured = true
+WHERE id = 'USER_UUID';
+```
+
+Database column grants restrict ordinary students from assigning themselves featured status.
+
+## Privacy and Security
+
+- Explicit opt-in is required for public profile visibility.
+- Students can withdraw consent at any time.
+- Protected dashboard and ownership-based database policies.
+- Row-Level Security restricts unauthorised profile modifications.
+- Original uploaded resume files are not retained.
+- Basic email, phone and labelled private-information redaction before AI processing.
+- Server-side Gemini API credentials.
+- Project URLs are treated as text rather than automatically fetched.
+- School information can be omitted from stored profile data.
+
+Publicly published information may be copied or cached by external services. Basic redaction is not comprehensive personally identifiable information detection.
+
+## Sample Data
+
+The directory contains ten fictional school student profiles representing grades 6–12.
+
+Featured sample statuses are illustrative and do not represent actual Buildemics programme participation.
+
+Sample profiles are excluded from the sitemap, llms.txt and public JSON API, and use noindex metadata.
+
+Use fictional student information when evaluating the application.
+
+## Testing Checklist
+
+- Registration, login, logout and protected dashboard.
+- Resume upload and AI profile generation.
+- Project description input.
+- Editing and publishing generated profiles.
+- Search and grade filtering.
+- Featured researcher prioritisation.
+- Consent withdrawal and public profile removal.
+- Individual profile URLs and sharing.
+- Sitemap, structured data and llms.txt.
+- Mobile responsiveness.
+- Password recovery.
+- Invalid file handling and AI error handling.
+- Cross-account ownership and featured-column restrictions.
+- Production build and deployed PDF generation.
+
+## Known Limitations
+
+- Scanned and image-based resumes require OCR, which is not currently included.
+- Project information supports descriptions and links rather than separate binary attachments.
+- Search uses conventional filtering rather than semantic embeddings.
+- School omission does not provide a separate private-field storage system.
+- Automated integration testing and persistent API rate limiting are not included.
+- Gemini availability and performance depend on provider quotas.
+- External search engine and AI indexing cannot be guaranteed.
+
+Production use involving minors would require appropriate guardian consent, moderation, comprehensive privacy safeguards, retention policies and stronger abuse prevention.
+
+## Future Improvements
+
+- Semantic search using vector embeddings.
+- Granular field-level privacy and visibility controls.
+- Dedicated administrator dashboard for researcher verification.
+- Automated end-to-end testing and persistent API rate limiting.
+- Improved accessibility, OCR and AI extraction accuracy.
+
+## Author
+
+**Hemanth Kumar**
+
+Developed as part of the Buildemics Tech Intern Assignment.
